@@ -1,0 +1,9 @@
+{
+  "name": "loam-world-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "test": "node test/all.mjs" },
+  "engines": { "node": ">=20.9.0" },
+  "dependencies": { "ws": "^8.18.0" }
+}

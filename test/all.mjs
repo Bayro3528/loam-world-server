@@ -1,0 +1,2 @@
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; const dir = path.dirname(fileURLToPath(import.meta.url)), l = fs.readdirSync(dir).filter((f) => !['all.mjs', 'kit.mjs'].includes(f));
+const r = await Promise.all(l.map((f) => new Promise((ok) => spawn(process.execPath, [path.join(dir, f)], { stdio: 'inherit' }).on('exit', ok)))); process.exit(r.some(Boolean) ? 1 : 0);
